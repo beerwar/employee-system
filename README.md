@@ -24,3 +24,7 @@ http://localhost/employee-system/index.php
 ## Features
 
 Create, list, view, edit, and delete records. Email must be valid and shift number must be a whole number from 1 to 4. PHP checks required fields and case rules on both forms. Deletion requires confirmation.
+
+## Website interface
+
+The record list supports search and column sorting. Forms and tables adapt to small screens, and the navigation links back to the compilation and other systems.

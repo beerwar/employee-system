@@ -1,6 +1,9 @@
 <?php
 require_once 'config.php';
 
+$notice = $_SESSION['notice'] ?? '';
+unset($_SESSION['notice']);
+
 $records = $pdo->query('SELECT * FROM employees ORDER BY id DESC')->fetchAll();
 ?>
 <!DOCTYPE html>
@@ -9,44 +12,96 @@ $records = $pdo->query('SELECT * FROM employees ORDER BY id DESC')->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Employee Information System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
-    <h1>Employee Information System</h1>
-    <p><a href="create.php">Add New</a></p>
+    <header class="topbar">
+        <div class="shell">
+            <a class="brand" href="https://2450121.techxp.me/"><span>AB.</span> Web Systems Archive</a>
+            <nav aria-label="System navigation">
+                <a href="https://2450121.techxp.me/#case-studies">All case studies</a>
+                <a href="index.php">Records</a>
+                <a href="create.php">Add record</a>
+            </nav>
+        </div>
+    </header>
 
-    <?php if (!$records): ?>
-        <p>No records found.</p>
-    <?php else: ?>
-        <table border="1" cellpadding="6">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Employee Number</th>
-                    <th>Full Name</th>
-                    <th>Email</th>
-                    <th>Department</th>
-                    <th>Shift Number</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($records as $record): ?>
+    <main class="shell">
+        <p class="eyebrow">Case study / Employees</p>
+        <div class="list-heading">
+            <div>
+                <h1>Employee Information System</h1>
+                <p class="subtitle">Browse, search and manage sample records.</p>
+            </div>
+            <a class="button" href="create.php">+ Add New</a>
+        </div>
+
+        <?php if ($notice !== ''): ?>
+            <p class="notice" role="status"><?= e($notice) ?></p>
+        <?php endif; ?>
+
+        <?php if (!$records): ?>
+            <p class="empty">No records found.</p>
+        <?php else: ?>
+        <div class="toolbar" id="record-tools" hidden>
+            <div class="search-field">
+                <label for="record-search">Search records</label>
+                <input type="search" id="record-search" placeholder="Search any field">
+            </div>
+            <button type="button" class="clear-button" id="record-clear">Clear</button>
+            <p class="record-count" id="record-count" aria-live="polite"></p>
+            <p class="hint">Click a column heading to sort.</p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Record list, scroll horizontally on small screens">
+            <table id="records">
+                <caption>Sample records. Use fictional information in this demo.</caption>
+                <thead>
                     <tr>
-                        <td><?= e($record['id']) ?></td>
-                        <td><?= e($record['employee_number']) ?></td>
-                        <td><?= e($record['full_name']) ?></td>
-                        <td><?= e($record['email']) ?></td>
-                        <td><?= e($record['department']) ?></td>
-                        <td><?= e($record['shift_number']) ?></td>
-                        <td>
-                            <a href="view.php?id=<?= e($record['id']) ?>">View</a>
-                            <a href="edit.php?id=<?= e($record['id']) ?>">Edit</a>
-                            <a href="delete.php?id=<?= e($record['id']) ?>">Delete</a>
-                        </td>
+                        <th scope="col">ID</th>
+                        <th scope="col">Employee Number</th>
+                        <th scope="col">Full Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Department</th>
+                        <th scope="col">Shift Number</th>
+                        <th scope="col">Actions</th>
                     </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    <?php endif; ?>
+                </thead>
+                <tbody>
+                    <?php foreach ($records as $record): ?>
+                        <tr>
+                            <td><?= e($record['id']) ?></td>
+                            <td><?= e($record['employee_number']) ?></td>
+                            <td><?= e($record['full_name']) ?></td>
+                            <td><?= e($record['email']) ?></td>
+                            <td><?= e($record['department']) ?></td>
+                            <td><?= e($record['shift_number']) ?></td>
+                            <td>
+                                <a href="view.php?id=<?= e($record['id']) ?>">View</a>
+                                <a href="edit.php?id=<?= e($record['id']) ?>">Edit</a>
+                                <a href="delete.php?id=<?= e($record['id']) ?>">Delete</a>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+        <p class="empty" id="no-matches" hidden>No matching records. Try another search.</p>
+        <?php endif; ?>
+        <details class="switcher">
+            <summary>Switch case study</summary>
+            <ul>
+                <li><a href="https://2450121.techxp.me/case-studies/equipment-system/index.php">Equipment</a></li>
+                <li><a href="https://2450121.techxp.me/case-studies/activity-registration-system/index.php">Activities</a></li>
+                <li><span aria-current="page">Employees</span></li>
+                <li><a href="https://2450121.techxp.me/case-studies/vehicle-rental-system/index.php">Vehicle rentals</a></li>
+                <li><a href="https://2450121.techxp.me/case-studies/service-system/index.php">Services</a></li>
+            </ul>
+        </details>
+    </main>
+
+    <footer>
+        <div class="shell">Coursework demo &middot; <a href="https://2450121.techxp.me/">Back to compilation</a></div>
+    </footer>
 </body>
 </html>
