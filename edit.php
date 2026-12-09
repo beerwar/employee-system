@@ -50,7 +50,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Record | Employee Information System</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
+    <link rel="stylesheet" href="css/style.css?v=bootstrap-20261209">
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -85,32 +86,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
                 <input type="hidden" name="id" value="<?= e($id) ?>">
                 <p>
-                    <label for="employee_number">Employee Number</label><br>
-                    <input id="employee_number" name="employee_number" type="text" maxlength="30" required
+                    <label class="form-label" for="employee_number">Employee Number</label>
+                    <input class="form-control" id="employee_number" name="employee_number" type="text" maxlength="30" required
                         value="<?= e($values['employee_number']) ?>">
                 </p>
 
                 <p>
-                    <label for="full_name">Full Name</label><br>
-                    <input id="full_name" name="full_name" type="text" maxlength="100" required
+                    <label class="form-label" for="full_name">Full Name</label>
+                    <input class="form-control" id="full_name" name="full_name" type="text" maxlength="100" required
                         value="<?= e($values['full_name']) ?>">
                 </p>
 
                 <p>
-                    <label for="email">Email</label><br>
-                    <input id="email" name="email" type="email" maxlength="100" required
+                    <label class="form-label" for="email">Email</label>
+                    <input class="form-control" id="email" name="email" type="email" maxlength="100" required
                         value="<?= e($values['email']) ?>">
                 </p>
 
                 <p>
-                    <label for="department">Department</label><br>
-                    <input id="department" name="department" type="text" maxlength="100" required
+                    <label class="form-label" for="department">Department</label>
+                    <input class="form-control" id="department" name="department" type="text" maxlength="100" required
                         value="<?= e($values['department']) ?>">
                 </p>
 
                 <p>
-                    <label for="shift_number">Shift Number</label><br>
-                    <select id="shift_number" name="shift_number" required>
+                    <label class="form-label" for="shift_number">Shift Number</label>
+                    <select class="form-select" id="shift_number" name="shift_number" required>
                         <option value="">Choose shift number</option>
                         <option value="1" <?= $values['shift_number'] === '1' ? 'selected' : '' ?>>1</option>
                         <option value="2" <?= $values['shift_number'] === '2' ? 'selected' : '' ?>>2</option>
@@ -119,10 +120,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </select>
                 </p>
 
-                <button type="submit">Save Changes</button>
+                <button class="btn" type="submit">Save Changes</button>
             </form>
 
-            <p><a href="index.php">Cancel</a></p>
+            <p><a class="btn btn-outline-secondary" href="index.php">Cancel</a></p>
         </div>
         <details class="switcher">
             <summary>Switch case study</summary>
